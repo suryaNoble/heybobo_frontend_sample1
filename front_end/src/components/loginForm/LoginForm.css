@@ -1,0 +1,34 @@
+.input-error-border {
+  position: relative;
+  border: none;
+}
+
+.input-error-border::before,
+.input-error-border::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  border: 2px solid red;
+  border-top: none;
+  border-bottom: none;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.input-error-border::before {
+  left: 0;
+  border-right: none;
+  border-left: 2px solid red;
+}
+
+.input-error-border::after {
+  right: 0;
+  border-left: none;
+  border-right: 2px solid red;
+}
+
+.input-error-bottom {
+  border-bottom: 2px solid red;
+}
