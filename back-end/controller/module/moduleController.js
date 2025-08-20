@@ -8,10 +8,10 @@ export const getModules = async (req, res) => {
   try {
     // console.log('Fetching modules...');
 
-      const userId = req.user
-    // console.log(userId);
+    const userId = req.user;
+    console.log(userId);
+    console.log("here in moduleController.js");
 
-    
     // Find user's details (you already store this in another collection)
     const userDetails = await userDetailsModels.findOne({ userId });
 
@@ -22,9 +22,8 @@ export const getModules = async (req, res) => {
       });
     }
 
-
     const modules = await moduleModel.find();
-    // console.log("Modules:", modules);
+    console.log("Modules:", modules);
 
     return res.status(200).json({
       status: "success",
@@ -119,13 +118,11 @@ export const addSelectedModule = async (req, res) => {
   }
 };
 
-
-export const getUserSelectedModule = async (req,res) => {
+export const getUserSelectedModule = async (req, res) => {
   try {
-    const userId = req.user
+    const userId = req.user;
     // console.log(userId);
 
-    
     // Find user's details (you already store this in another collection)
     const userDetails = await userDetailsModels.findOne({ userId });
 
@@ -147,12 +144,11 @@ export const getUserSelectedModule = async (req,res) => {
       message: `${subscriptions.length} module(s) found.`,
       data: subscriptions,
     });
-    
   } catch (error) {
-     console.error("Error fetching subscribed modules:", error);
+    console.error("Error fetching subscribed modules:", error);
     return res.status(500).json({
       status: "failure",
       message: "Failed to fetch subscribed modules.",
     });
   }
-}
+};
